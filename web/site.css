@@ -738,3 +738,5 @@ h1>span{background-image:linear-gradient(90deg,#b2edff,#60b9ff 45%,#b2edff 90%);
 /* Pastki qism: sayt muallifi havolasi */
 .footer-bottom a{color:#a9c3d6;transition:color .2s}
 .footer-bottom a:hover{color:#fff}
+.agency-credit img{width:24px;height:20px;object-fit:contain}
+.agency-credit b{font-weight:700;color:#fff;margin-left:-2px}

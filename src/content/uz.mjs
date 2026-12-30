@@ -236,7 +236,7 @@ export default {
     tagline: 'Bolalar va kattalar neyroxirurgi. Har bir bemorga mas’uliyat bilan.',
     disclaimer: 'Saytdagi ma’lumotlar tanishish uchun berilgan va shifokor ko‘rigi o‘rnini bosmaydi.',
     top: 'Yuqoriga',
-    agency: 'Website by GanievProduction'
+    agencyBy: 'Website by'
   },
 
   mobile: { call: 'Qo‘ng‘iroq', book: 'Qabulga yozilish', telegram: 'Telegram', aria: 'Tezkor aloqa' },

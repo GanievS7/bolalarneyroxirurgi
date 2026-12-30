@@ -184,7 +184,7 @@ ${ICONS}
 
 <footer class="site-footer">
   <div class="container footer-top">${brand(t, base, home)}<p>${e(t.footer.tagline)}</p><a class="back-top" href="${home}">${e(E.home)} ${icon('i-diagonal')}</a></div>
-  <div class="container footer-bottom"><span>© <span data-year>2026</span> ${e(t.doctor.short)}. ${e(t.footer.disclaimer)}</span><a href="${site.agency}" target="_blank" rel="noopener noreferrer">${e(t.footer.agency)} ${icon('i-diagonal')}</a></div>
+  <div class="container footer-bottom"><span>© <span data-year>2026</span> ${e(t.doctor.short)}. ${e(t.footer.disclaimer)}</span><a class="agency-credit" href="${site.agency}" target="_blank" rel="noopener noreferrer">${e(t.footer.agencyBy)} <img src="${base}assets/ganievproduction-mark.webp" alt="" width="24" height="20" loading="lazy" decoding="async"><b>GanievProduction</b> ${icon('i-diagonal')}</a></div>
 </footer>
 
 <nav class="mobile-contact" aria-label="${e(t.mobile.aria)}"><a href="${tel}">${icon('i-phone')}${e(t.mobile.call)}</a><a class="mc-primary" href="#ariza">${icon('i-plus')}${e(t.mobile.book)}</a><a href="${site.telegram}" target="_blank" rel="noopener noreferrer">${icon('i-telegram')}${e(t.mobile.telegram)}</a></nav>

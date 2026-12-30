@@ -236,7 +236,7 @@ export default {
     tagline: 'Детский и взрослый нейрохирург. С ответственностью к каждому пациенту.',
     disclaimer: 'Информация на сайте носит ознакомительный характер и не заменяет осмотр врача.',
     top: 'Наверх',
-    agency: 'Website by GanievProduction'
+    agencyBy: 'Website by'
   },
 
   mobile: { call: 'Позвонить', book: 'Записаться', telegram: 'Telegram', aria: 'Быстрая связь' },
