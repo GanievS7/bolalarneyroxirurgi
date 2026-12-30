@@ -26,8 +26,6 @@ export const site = {
   // Joriy tadbir (bepul konsultatsiya). Vaqtlar server/booking.js dagi events ro'yxatidan olinadi.
   // Tadbir tugagach banner o'zi yashirinadi; butunlay olib tashlash uchun null qiling.
   eventId: 'konsultatsiya-2027-01-09',
-  // Tadbir sahifasi va banner uslubi: 'formal' — jiddiy, toza uslub (serif sarlavhalar, sana kartasi).
-  eventTheme: 'formal',
 
   // Kasallik kartalari tartibi (matnlari content/*.mjs ichida).
   conditions: ['hydrocephalus', 'spina', 'cranio', 'encephalocele', 'cephalohematoma', 'cp', 'cranioplasty', 'tumor']

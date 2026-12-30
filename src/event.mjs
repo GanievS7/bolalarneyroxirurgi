@@ -1,18 +1,9 @@
 // Event landing page: free consultation day with time-slot registration.
-// Theme: site.eventTheme === 'formal' → jiddiy uslub: serif sarlavhalar, tik sana kartasi, animatsiyasiz fon.
 import { e, typo, icon, ICONS, brand, langSwitch, conditionIcon, countdown } from './page.mjs';
-
-// Select options: [value, label] or [groupLabel, [[value, label], ...]] for an <optgroup>.
-function options(list) {
-  return list.map(([v, l]) => Array.isArray(l)
-    ? `<optgroup label="${e(v)}">${l.map(([gv, gl]) => `<option value="${gv}">${e(gl)}</option>`).join('')}</optgroup>`
-    : `<option value="${v}">${e(l)}</option>`).join('');
-}
 
 export function renderEvent(t, site) {
   const E = t.event;
   const ev = site.eventData;
-  const formal = site.eventTheme === 'formal';
   const base = t.lang === 'ru' ? '../../' : '../';
   const home = t.lang === 'ru' ? '../' : '../';
   const otherHref = t.lang === 'ru' ? '../../konsultatsiya/' : '../ru/konsultatsiya/';
@@ -20,7 +11,7 @@ export function renderEvent(t, site) {
   const uzUrl = `${site.domain}/${E.path}`;
   const ruUrl = `${site.domain}/ru/${E.path}`;
   const tel = `tel:${site.phone}`;
-  const dateLabel = E.facts[0][2].split(' · ')[0];
+  const dateText = E.successWhen;
 
   const ld = {
     '@context': 'https://schema.org',
@@ -43,23 +34,25 @@ export function renderEvent(t, site) {
 
   const ui = {
     lang: t.lang,
-    form: { ...t.form.messages, ...E.messages, successWhen: E.successWhen, closed: E.closed },
+    form: { ...t.form.messages, ...E.messages, successWhen: dateText, closed: E.closed },
     countdown: E.countdown
   };
 
   const facts = E.facts.map(([ic, label, value]) => `<li>${icon(ic)}<span><small>${e(label)}</small>${e(value)}</span></li>`).join('');
-  const groups = E.whoGroups.map(g => `<div class="who-group reveal"><h3>${e(g.title)}</h3><ul class="who-list">${g.items.map(([key, name, desc]) => `<li><span class="cond-icon">${icon(conditionIcon[key] || 'i-users')}</span><span><strong>${e(name)}</strong><small>${e(typo(desc, t.lang))}</small></span></li>`).join('')}</ul><p class="who-note">${e(typo(g.note, t.lang))}</p></div>`).join('');
+  const who = E.who.map(([key, name, desc]) => `<li class="who-card reveal"><span class="cond-icon">${icon(conditionIcon[key] || 'i-users')}</span><span><strong>${e(name)}</strong><small>${e(desc)}</small></span></li>`).join('');
   const mentorFacts = E.mentorFacts.map(([v, l]) => `<div><dt>${e(v)}</dt><dd>${e(l)}</dd></div>`).join('');
   const slots = ev.slots.map((slot, i) => `<label class="slot"><input type="radio" name="slot" value="${slot}"${i === 0 ? ' aria-describedby="ev-slot-error"' : ''} required><span>${slot}</span></label>`).join('');
-  const steps = E.steps.map(([title, text], i) => `<li><span class="ev-step-n" aria-hidden="true">${i + 1}</span><div><strong>${e(title)}</strong><p>${e(typo(text, t.lang))}</p></div></li>`).join('');
-  const serifFont = t.lang === 'ru' ? 'literata-cyrillic.woff2' : 'literata-latin.woff2';
+  // [qiymat, matn] — oddiy variant; [guruh nomi, [[qiymat, matn], ...]] — <optgroup> (Bolalar / Kattalar).
+  const options = list => list.map(([v, l]) => Array.isArray(l)
+    ? `<optgroup label="${e(v)}">${l.map(([gv, gl]) => `<option value="${gv}">${e(gl)}</option>`).join('')}</optgroup>`
+    : `<option value="${v}">${e(l)}</option>`).join('');
 
   return `<!doctype html>
 <html lang="${t.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#06182c">
+<meta name="theme-color" content="#03162b">
 <title>${e(E.meta.title)}</title>
 <meta name="description" content="${e(E.meta.description)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -82,19 +75,19 @@ export function renderEvent(t, site) {
 <link rel="icon" type="image/svg+xml" href="${base}assets/logo-5.svg">
 <link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png">
 <link rel="preload" href="${base}assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-${formal ? `<link rel="preload" href="${base}assets/${serifFont}" as="font" type="font/woff2" crossorigin>\n` : ''}<link rel="preload" as="image" href="${base}assets/mentor-ashrapov-680.webp" fetchpriority="high">
+<link rel="preload" as="image" href="${base}assets/mentor-ashrapov-680.webp" fetchpriority="high">
 <link rel="stylesheet" href="${base}site.css">
 <script src="${base}track.js"></script>
-${formal ? `<script src="${base}date-flip.js" data-date="${ev.date}"></script>\n` : ''}<script src="${base}assets/gsap.min.js" defer></script>
+<script src="${base}assets/gsap.min.js" defer></script>
 <script src="${base}assets/ScrollTrigger.min.js" defer></script>
-${formal ? '' : `<script src="${base}neural.js" defer></script>`}
+<script src="${base}neural.js" defer></script>
 <script src="${base}app.js" defer></script>
 <script src="${base}motion.js" defer></script>
 <script src="${base}booking.js" defer></script>
 <script src="${base}event.js" defer></script>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
-<body class="event-page${formal ? ' ev-formal' : ''}">
+<body class="event-page">
 ${ICONS}
 <a class="skip-link" href="#ariza">${e(E.cta)}</a>
 <header class="site-header">
@@ -109,14 +102,12 @@ ${ICONS}
 </header>
 <main id="main">
 <section class="hero ev-hero" id="asosiy" aria-labelledby="ev-title">
-  ${formal ? '<div class="hero-glow" aria-hidden="true"></div>' : '<canvas class="neural-canvas" data-neural="hero" aria-hidden="true"></canvas>\n  <div class="hero-glow" aria-hidden="true"></div>'}
+  <canvas class="neural-canvas" data-neural="hero" aria-hidden="true"></canvas>
+  <div class="hero-glow" aria-hidden="true"></div>
   <div class="container ev-hero-grid">
     <div class="hero-copy">
-      <div class="ev-datehead">
-        <p class="ev-date" role="img" aria-label="${e(dateLabel)}" data-flip data-months="${e(JSON.stringify(E.cal.months))}" data-weekdays="${e(JSON.stringify(E.cal.weekdays))}"><span class="ed-face" aria-hidden="true"><span class="ed-month">${e(E.cal.month)}</span><span class="ed-day">${e(E.cal.day)}</span><span class="ed-week">${e(E.cal.weekday)}</span></span></p>
-        <p class="ev-pill" data-event-live><span class="status-dot"></span>${e(E.pill)}</p>
-      </div>
-      <h1 id="ev-title">${e(typo(E.title, t.lang))}</h1>
+      <p class="pill news-pill" data-event-live><span class="status-dot"></span>${e(E.pill)}</p>
+      <h1 id="ev-title">${e(typo(E.h1a, t.lang))} <span>${e(typo(E.h1b, t.lang))}</span></h1>
       <p class="hero-sub">${e(typo(E.sub, t.lang))}</p>
       <ul class="ev-facts">${facts}</ul>
       ${countdown(t, ev)}
@@ -141,11 +132,11 @@ ${ICONS}
 
 <section class="section ev-who" aria-labelledby="who-title">
   <div class="container">
-    <div class="ev-who-head reveal"><h2 id="who-title">${e(typo(E.whoTitle, t.lang))}</h2><p class="section-lead">${e(E.whoNote)}</p></div>
-    <div class="who-groups">${groups}</div>
+    <div class="section-heading reveal"><div><p class="eyebrow">${e(E.whoEyebrow)}<span></span></p><h2 id="who-title">${e(typo(E.whoH2a, t.lang))} <span>${e(typo(E.whoH2b, t.lang))}</span></h2></div><p class="section-lead">${e(E.whoNote)}</p></div>
+    <ul class="who-grid">${who}</ul>
     <article class="mentor ev-mentor reveal" aria-labelledby="ev-mentor-name">
       <figure class="mentor-photo"><img src="${base}assets/mentor-ashrapov-680.webp" alt="" width="680" height="850" loading="lazy"><figcaption>${e(t.mentor.badge)}</figcaption></figure>
-      <div class="mentor-main"><p class="mentor-name" id="ev-mentor-name">${e(t.mentor.name)}<small>${e(t.mentor.degree)}</small></p><p class="mentor-text">${e(t.mentor.text)}</p></div>
+      <div class="mentor-main"><p class="eyebrow">${e(E.mentorEyebrow)}<span></span></p><p class="mentor-name" id="ev-mentor-name">${e(t.mentor.name)}<small>${e(t.mentor.degree)}</small></p><p class="mentor-text">${e(t.mentor.text)}</p></div>
       <dl class="mentor-facts">${mentorFacts}</dl>
     </article>
   </div>
@@ -154,10 +145,10 @@ ${ICONS}
 <section class="section ev-register" id="ariza" aria-labelledby="ariza-title">
   <div class="container ev-register-grid">
     <div class="ev-register-info reveal">
-      <h2 id="ariza-title">${e(typo(E.formTitle, t.lang))}</h2>
+      <p class="eyebrow">${e(E.formEyebrow)}<span></span></p>
+      <h2 id="ariza-title">${e(typo(E.formH2a, t.lang))} <span>${e(typo(E.formH2b, t.lang))}</span></h2>
       <p class="section-description">${e(E.formIntro)}</p>
-      <h3 class="ev-steps-title">${e(E.stepsTitle)}</h3>
-      <ol class="ev-steps">${steps}</ol>
+      <ul class="ev-facts ev-facts-light">${facts}</ul>
       <a class="text-link" href="${site.map}" target="_blank" rel="noopener noreferrer">${icon('i-pin')} ${e(E.map)} ${icon('i-diagonal')}</a>
     </div>
     <div class="ev-form-card reveal" data-booking-root>
@@ -186,6 +177,7 @@ ${ICONS}
       <div class="ev-success" data-success hidden tabindex="-1"><span class="success-icon">${icon('i-check')}</span><h3>${e(E.successTitle)}</h3><p class="ev-when" data-when></p><p>${e(E.successText)}</p><p class="ev-receipt" data-receipt></p><a class="text-link" href="${site.map}" target="_blank" rel="noopener noreferrer">${icon('i-pin')} ${e(E.map)} ${icon('i-diagonal')}</a></div>
       <div class="booking-direct"><a href="${tel}">${icon('i-phone')}${e(site.phoneDisplay)}</a><a href="${site.telegram}" target="_blank" rel="noopener noreferrer">${icon('i-telegram')}Telegram</a></div>
     </div>
+    <div class="ev-bring reveal"><h3>${e(E.bringTitle)}</h3><ul>${E.bring.map(b => `<li>${icon('i-check')}${e(b)}</li>`).join('')}</ul></div>
   </div>
 </section>
 </main>
