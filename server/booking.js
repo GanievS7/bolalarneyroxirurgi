@@ -21,9 +21,18 @@ function makeSlots(start, end, step, breaks = []) {
   }
   return out;
 }
-export const eventAges = new Map([['0-1','1 yoshgacha'],['1-3','1–3 yosh'],['3-7','3–7 yosh'],['7-18','7–18 yosh']]);
-export const eventDiagnoses = new Map([['cp','DTsP (bolalar serebral falaji)'],['hydrocephalus','Gidrotsefaliya'],['encephalocele','Ensefalotsele'],['cranio','Kraniosinostoz'],['spina','Spina bifida'],['other','Boshqa / aniq emas']]);
+export const eventAges = new Map([['0-1','1 yoshgacha'],['1-3','1–3 yosh'],['3-7','3–7 yosh'],['7-18','7–18 yosh'],['18-59','18–59 yosh'],['60+','60 yosh va undan katta']]);
+const adultAges = new Set(['18-59','60+']);
+export const eventDiagnoses = new Map([['cp','DTsP (bolalar serebral falaji)'],['hydrocephalus','Gidrotsefaliya'],['encephalocele','Ensefalotsele'],['cranio','Kraniosinostoz'],['spina','Spina bifida'],['tumor','Bosh miya o‘smasi'],['spine','Orqa miya kasalligi'],['trigeminal','Uch shoxli nerv nevralgiyasi'],['cranioplasty','Bosh suyagi nuqsoni (kranioplastika)'],['other','Boshqa / aniq emas']]);
 export const events = new Map([
+  ['konsultatsiya-2027-01-09', {
+    title: 'Bepul konsultatsiya — ustoz Ashrapov J.R. (bolalar va kattalar)',
+    date: '2027-01-09',
+    start: '2027-01-09T09:00:00+05:00',
+    closes: '2027-01-09T17:00:00+05:00',
+    place: 'Compass Hospital, Farg‘ona sh., Qomus ko‘chasi, 40-uy',
+    slots: makeSlots('09:00','17:00',30,[['13:00','14:00']])
+  }],
   ['konsultatsiya-2026-11-15', {
     title: 'Bepul konsultatsiya — ustoz Ashrapov J.R.',
     date: '2026-11-15',
@@ -63,7 +72,7 @@ const text = {
     network:'Ulanish uzildi, ariza holati noaniq. Takroran yuborishdan oldin telefon orqali tekshiring.',
     error:'Vaqtinchalik xatolik. Telefon orqali bog‘laning.',
     slot:'Qabul vaqtini tanlang.',
-    age:'Bolaning yoshini tanlang.',
+    age:'Bemorning yoshini tanlang.',
     diagnosis:'Tashxisni ro‘yxatdan tanlang.',
     closed:'Bu konsultatsiyaga ro‘yxatga olish yakunlangan. Telefon orqali bog‘laning.',
     unknownEvent:'Tadbir topilmadi. Sahifani yangilang.'
@@ -87,7 +96,7 @@ const text = {
     network:'Соединение прервалось, статус заявки неизвестен. Перед повторной отправкой уточните по телефону.',
     error:'Временная ошибка. Свяжитесь по телефону.',
     slot:'Выберите время приёма.',
-    age:'Выберите возраст ребёнка.',
+    age:'Выберите возраст пациента.',
     diagnosis:'Выберите диагноз из списка.',
     closed:'Запись на эту консультацию завершена. Свяжитесь по телефону.',
     unknownEvent:'Мероприятие не найдено. Обновите страницу.'
@@ -190,7 +199,7 @@ export function validateEventBooking(body, lang = 'uz') {
   if (!eventAges.has(body.age)) fields.age=t.age;
   const diagnosis = typeof body.diagnosis === 'string' ? body.diagnosis : '';
   if (diagnosis && !eventDiagnoses.has(diagnosis)) fields.diagnosis=t.diagnosis;
-  return {fields,data:{...person,group:'child',topic:'event',date:event?.date || '',event:body.event,slot:body.slot,age:body.age,diagnosis,lang:language(lang),source:cleanSource(body.source)}};
+  return {fields,data:{...person,group:adultAges.has(body.age) ? (body.age === '60+' ? 'pensioner' : 'adult') : 'child',topic:'event',date:event?.date || '',event:body.event,slot:body.slot,age:body.age,diagnosis,lang:language(lang),source:cleanSource(body.source)}};
 }
 
 export function validateBooking(body, lang = 'uz') {
@@ -264,9 +273,9 @@ function eventMessage(data, receipt) {
     `Tadbir: ${event.title}`,
     `Sana va vaqt: ${event.date.split('-').reverse().join('.')}, ${data.slot}`,
     `Ariza: ${receipt}`,
-    `Ota-ona: ${data.name}`,
+    `Ism: ${data.name}`,
     `Telefon: ${data.phone}`,
-    `Bola yoshi: ${eventAges.get(data.age)}`,
+    `Bemor yoshi: ${eventAges.get(data.age)}`,
     `Tashxis: ${data.diagnosis ? eventDiagnoses.get(data.diagnosis) : 'ko‘rsatilmagan'}`,
     `Til: ${data.lang === 'ru' ? 'Ruscha' : 'O‘zbekcha'}`,
     ...sourceLines(data.source || {}),

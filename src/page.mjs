@@ -8,7 +8,7 @@ export const typo = (value, lang) => {
   return lang === 'ru' ? v.replace(/(^|\s)([вксуоиаВКСУОИА])\s+/g, (m, a, b) => a + b + NBSP) : v;
 };
 export const icon = (id, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} aria-hidden="true"><use href="#${id}"/></svg>`;
-export const conditionIcon = { hydrocephalus: 'i-hydro', spina: 'i-spine', cranio: 'i-skull', encephalocele: 'i-encephalo', cephalohematoma: 'i-baby', cp: 'i-cp', cranioplasty: 'i-mesh', tumor: 'i-tumor' };
+export const conditionIcon = { hydrocephalus: 'i-hydro', spina: 'i-spine', cranio: 'i-skull', encephalocele: 'i-encephalo', cephalohematoma: 'i-baby', cp: 'i-cp', cranioplasty: 'i-mesh', tumor: 'i-tumor', spine: 'i-spine', trigeminal: 'i-pulse' };
 
 export const ICONS = `<svg xmlns="http://www.w3.org/2000/svg" class="svg-defs" aria-hidden="true"><defs>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
@@ -77,8 +77,9 @@ export function countdown(t, ev, cls = '') {
 function eventBanner(t, site, base) {
   const ev = site.eventData; const b = t.event.banner;
   if (!ev) return '';
+  const theme = site.eventTheme === 'formal' ? ' eb-formal' : '';
   return `<section class="event-strip" data-event-banner data-end="${ev.closes}" aria-label="${e(b.tag)}">
-  <div class="container"><a class="event-banner" href="${t.event.path}#ariza">
+  <div class="container"><a class="event-banner${theme}" href="${t.event.path}#ariza">
     <span class="eb-photo"><img src="${base}assets/mentor-ashrapov-680.webp" alt="" width="136" height="170" loading="lazy" decoding="async"></span>
     <span class="eb-body"><span class="eb-tag"><i></i>${e(b.tag)}</span><strong>${e(typo(b.title, t.lang))}</strong><small>${e(b.text)}</small></span>
     ${countdown(t, ev, 'cd-compact')}

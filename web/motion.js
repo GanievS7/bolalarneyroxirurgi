@@ -18,8 +18,11 @@
     step('.hero-portrait img', { y: 34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.2 }, 0);
     step('.portrait-orbit', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.6 }, 0.1);
     step('.hero-portrait figcaption', { x: -18, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.8 }, 0.55);
-    step('.ev-photo', { y: 30, autoAlpha: 0, scale: 0.97 }, { y: 0, autoAlpha: 1, scale: 1, duration: 1.1 }, 0.05);
-    step('.ev-photo figcaption', { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7 }, 0.6);
+    // Tadbir sahifasida kalendar animatsiyasi (date-flip.js) yoqilgan bo'lsa, suratni o'sha chiqaradi.
+    if (!document.documentElement.classList.contains('ev-intro')) {
+      step('.ev-photo', { y: 30, autoAlpha: 0, scale: 0.97 }, { y: 0, autoAlpha: 1, scale: 1, duration: 1.1 }, 0.05);
+      step('.ev-photo figcaption', { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7 }, 0.6);
+    }
     step('.hero-copy > *', { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.85, stagger: 0.08 }, 0.08);
     step('.stats .stat', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.07 }, 0.45);
     step('.hero-location, .stats-note', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, 0.7);

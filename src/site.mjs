@@ -9,7 +9,7 @@ export const site = {
   handle: '@bolalar_neyroxirurgi',
   map: 'https://yandex.com/maps/org/compass_hospital/91519153646',
   hours: '09:00–18:00',
-  agency: 'https://ganievproduction.com',
+  agency: 'https://ganievproduction.uz/?utm_source=bolalarneyroxirurgi.uz&utm_medium=referral&utm_campaign=site_credit',
 
   // Meta Pixel: Events Manager → Data sources → Pixel ID (15–16 raqam).
   // Bo'sh qolsa, sahifa Facebook'ga hech narsa yubormaydi va skript yuklanmaydi.
@@ -25,7 +25,9 @@ export const site = {
 
   // Joriy tadbir (bepul konsultatsiya). Vaqtlar server/booking.js dagi events ro'yxatidan olinadi.
   // Tadbir tugagach banner o'zi yashirinadi; butunlay olib tashlash uchun null qiling.
-  eventId: 'konsultatsiya-2026-11-15',
+  eventId: 'konsultatsiya-2027-01-09',
+  // Tadbir sahifasi va banner uslubi: 'formal' — jiddiy, toza uslub (serif sarlavhalar, sana kartasi).
+  eventTheme: 'formal',
 
   // Kasallik kartalari tartibi (matnlari content/*.mjs ichida).
   conditions: ['hydrocephalus', 'spina', 'cranio', 'encephalocele', 'cephalohematoma', 'cp', 'cranioplasty', 'tumor']
